@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCRM — La Plataforma Todo-en-Uno del Futuro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:         #080810;
+            --bg2:        #0d0d1a;
+            --card-bg:    rgba(255,255,255,0.035);
+            --card-border:rgba(255,255,255,0.07);
+            --p:          #8b5cf6;
+            --c:          #06b6d4;
+            --pk:         #ec4899;
+            --g:          #22c55e;
+            --o:          #f97316;
+            --y:          #eab308;
+            --grad:       linear-gradient(135deg,#8b5cf6,#06b6d4);
+            --t1:         #f1f5f9;
+            --t2:         #94a3b8;
+            --t3:         #475569;
+            --r:          16px;
+            --r2:         22px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ── Ambient glow background ── */
+        body::before {
+            content:'';
+            position:fixed; inset:0;
+            background:
+                radial-gradient(ellipse 60% 50% at 15% 15%, rgba(139,92,246,.09), transparent),
+                radial-gradient(ellipse 60% 50% at 85% 85%, rgba(6,182,212,.09), transparent),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(236,72,153,.04), transparent);
+            pointer-events:none; z-index:0;
+        }
+
+        /* Subtle grid */
+        body::after {
+            content:'';
+            position:fixed; inset:0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size:48px 48px;
+            pointer-events:none; z-index:0;
+        }
+
+        main, nav, footer { position:relative; z-index:1; }
+
+        /* ──────────── NAV ──────────── */
+        nav {
+            position:fixed; top:0; left:0; right:0; z-index:200;
+            padding:14px 48px;
+            display:flex; align-items:center; justify-content:space-between;
+            background:rgba(8,8,16,.75);
+            backdrop-filter:blur(24px);
+            border-bottom:1px solid rgba(255,255,255,.055);
+        }
+
+        .logo {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:1.45rem; font-weight:800;
+            background:var(--grad);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .logo span { -webkit-text-fill-color:var(--t1); }
+
+        nav ul { list-style:none; display:flex; gap:28px; }
+        nav ul a {
+            text-decoration:none; color:var(--t2);
+            font-size:.875rem; font-weight:500;
+            transition:color .2s;
+        }
+        nav ul a:hover { color:var(--t1); }
+
+        .nav-btns { display:flex; gap:10px; align-items:center; }
+
+        .btn {
+            display:inline-flex; align-items:center; justify-content:center;
+            text-decoration:none; cursor:pointer; border:none;
+            font-family:'Inter',sans-serif; font-weight:600;
+            transition:all .2s; white-space:nowrap;
+        }
+        .btn-sm { padding:8px 18px; font-size:.85rem; border-radius:9px; }
+        .btn-md { padding:12px 26px; font-size:.95rem; border-radius:11px; }
+        .btn-lg { padding:15px 34px; font-size:1rem; border-radius:13px; }
+
+        .btn-ghost {
+            background:transparent;
+            border:1px solid rgba(255,255,255,.11);
+            color:var(--t2);
+        }
+        .btn-ghost:hover { border-color:rgba(255,255,255,.24); color:var(--t1); }
+
+        .btn-primary {
+            background:var(--grad); color:#fff;
+            box-shadow:0 0 0 0 rgba(139,92,246,.4);
+        }
+        .btn-primary:hover {
+            opacity:.92; transform:translateY(-2px);
+            box-shadow:0 8px 28px rgba(139,92,246,.45);
+        }
+
+        .btn-outline {
+            background:transparent;
+            border:1px solid rgba(139,92,246,.45);
+            color:#c4b5fd;
+        }
+        .btn-outline:hover {
+            background:rgba(139,92,246,.1);
+            border-color:rgba(139,92,246,.7);
+            color:#e0d7ff;
+        }
+
+        /* ──────────── HERO ──────────── */
+        .hero {
+            min-height:100vh;
+            display:flex; flex-direction:column;
+            align-items:center; justify-content:center;
+            text-align:center;
+            padding:130px 40px 90px;
+        }
+
+        .badge {
+            display:inline-flex; align-items:center; gap:8px;
+            padding:5px 16px; border-radius:999px;
+            border:1px solid rgba(139,92,246,.38);
+            background:rgba(139,92,246,.1);
+            font-size:.78rem; font-weight:600; color:#c4b5fd;
+            margin-bottom:34px;
+            letter-spacing:.03em;
+        }
+        .badge-dot {
+            width:7px; height:7px; border-radius:50%;
+            background:#8b5cf6;
+            box-shadow:0 0 10px #8b5cf6;
+            animation:blink 2s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+        .hero h1 {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:clamp(2.6rem,6.5vw,5.2rem);
+            font-weight:800; line-height:1.08;
+            letter-spacing:-.03em;
+            margin-bottom:22px; max-width:920px;
+        }
+
+        .grad-text {
+            background:var(--grad);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+
+        .hero p {
+            font-size:1.18rem; color:var(--t2);
+            max-width:580px; margin-bottom:42px; line-height:1.75;
+        }
+
+        .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:72px; }
+
+        /* Avatars */
+        .avatars { display:flex; margin-bottom:26px; justify-content:center; }
+        .av {
+            width:38px; height:38px; border-radius:50%;
+            border:2.5px solid var(--bg);
+            margin-left:-10px; display:flex;
+            align-items:center; justify-content:center;
+            font-size:.75rem; font-weight:700;
+        }
+        .av:first-child { margin-left:0; }
+
+        .hero-stats { display:flex; gap:52px; justify-content:center; flex-wrap:wrap; }
+        .stat-num {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:2.1rem; font-weight:800;
+            background:var(--grad);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .stat-lbl { font-size:.75rem; color:var(--t3); font-weight:500; text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+
+        /* ──────────── SECTION WRAPPER ──────────── */
+        .sec {
+            padding:96px 48px;
+            max-width:1220px; margin:0 auto;
+        }
+
+        .sec-head { text-align:center; margin-bottom:60px; }
+        .sec-head h2 {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:clamp(2rem,4vw,3rem);
+            font-weight:800; margin-bottom:14px;
+            letter-spacing:-.025em;
+        }
+        .sec-head p { font-size:1.05rem; color:var(--t2); max-width:540px; margin:0 auto; }
+
+        /* ── Tag chips ── */
+        .tag {
+            display:inline-block; padding:4px 13px; border-radius:999px;
+            font-size:.73rem; font-weight:700;
+            text-transform:uppercase; letter-spacing:.07em;
+            margin-bottom:14px;
+        }
+        .tag-p  { background:rgba(139,92,246,.13); color:#c4b5fd; border:1px solid rgba(139,92,246,.3); }
+        .tag-c  { background:rgba(6,182,212,.13);  color:#67e8f9; border:1px solid rgba(6,182,212,.3); }
+        .tag-pk { background:rgba(236,72,153,.13); color:#f9a8d4; border:1px solid rgba(236,72,153,.3); }
+        .tag-g  { background:rgba(34,197,94,.13);  color:#86efac; border:1px solid rgba(34,197,94,.3); }
+        .tag-o  { background:rgba(249,115,22,.13); color:#fdba74; border:1px solid rgba(249,115,22,.3); }
+        .tag-y  { background:rgba(234,179,8,.13);  color:#fde047; border:1px solid rgba(234,179,8,.3); }
+
+        /* ──────────── CARDS ──────────── */
+        .card {
+            background:var(--card-bg);
+            border:1px solid var(--card-border);
+            border-radius:var(--r2); padding:30px;
+            backdrop-filter:blur(10px);
+            transition:all .3s ease;
+            position:relative; overflow:hidden;
+        }
+        .card::before {
+            content:''; position:absolute;
+            top:0; left:0; right:0; height:1px;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);
+        }
+        .card:hover {
+            border-color:rgba(139,92,246,.32);
+            transform:translateY(-5px);
+            box-shadow:0 24px 64px rgba(0,0,0,.45), 0 0 48px rgba(139,92,246,.1);
+        }
+
+        .card-icon {
+            width:50px; height:50px; border-radius:14px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.4rem; margin-bottom:18px;
+        }
+        .ci-p  { background:rgba(139,92,246,.15); border:1px solid rgba(139,92,246,.3); }
+        .ci-c  { background:rgba(6,182,212,.15);  border:1px solid rgba(6,182,212,.3); }
+        .ci-pk { background:rgba(236,72,153,.15); border:1px solid rgba(236,72,153,.3); }
+        .ci-g  { background:rgba(34,197,94,.15);  border:1px solid rgba(34,197,94,.3); }
+        .ci-o  { background:rgba(249,115,22,.15); border:1px solid rgba(249,115,22,.3); }
+        .ci-y  { background:rgba(234,179,8,.15);  border:1px solid rgba(234,179,8,.3); }
+
+        .card h3 {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:1.15rem; font-weight:700; margin-bottom:10px;
+        }
+        .card > p { color:var(--t2); font-size:.88rem; line-height:1.7; margin-bottom:20px; }
+
+        .flist { list-style:none; display:flex; flex-direction:column; gap:8px; }
+        .flist li {
+            display:flex; align-items:flex-start; gap:9px;
+            font-size:.83rem; color:var(--t2); line-height:1.5;
+        }
+        .flist li::before {
+            content:'✓'; flex-shrink:0; margin-top:1px;
+            width:17px; height:17px; border-radius:50%;
+            background:rgba(139,92,246,.2); color:#c4b5fd;
+            display:flex; align-items:center; justify-content:center;
+            font-size:.65rem;
+        }
+
+        /* ──────────── FEATURES GRID ──────────── */
+        .fgrid {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:22px;
+        }
+
+        /* ──────────── DIVIDER ──────────── */
+        .divider {
+            height:1px; margin:0 48px;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
+        }
+
+        /* ──────────── DASHBOARD MOCKUP ──────────── */
+        .mock {
+            background:rgba(12,12,22,.9);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:20px; padding:24px;
+            position:relative; overflow:hidden;
+        }
+        .mock::before {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(135deg,rgba(139,92,246,.04),rgba(6,182,212,.04));
+            pointer-events:none;
+        }
+        .mock-topbar {
+            display:flex; align-items:center; gap:7px; margin-bottom:22px;
+        }
+        .mdot { width:11px; height:11px; border-radius:50%; }
+
+        .mock-kpis {
+            display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px;
+        }
+        .kpi {
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:12px; padding:14px;
+        }
+        .kpi-lbl { font-size:.68rem; color:var(--t3); margin-bottom:5px; }
+        .kpi-val {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:1.45rem; font-weight:700;
+        }
+        .kpi-sub { font-size:.67rem; color:#22c55e; margin-top:3px; }
+
+        .mock-bottom { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+
+        .mock-chart {
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:12px; padding:16px;
+            height:150px; display:flex;
+            align-items:flex-end; gap:7px;
+        }
+        .mbar {
+            flex:1; border-radius:4px 4px 0 0;
+            background:linear-gradient(to top,rgba(139,92,246,.65),rgba(6,182,212,.4));
+            transition:all .3s;
+        }
+
+        .mock-leads {
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:12px; padding:16px;
+        }
+        .mock-leads-title { font-size:.7rem; color:var(--t3); margin-bottom:14px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+        .lead-row { margin-bottom:11px; }
+        .lead-row-top { display:flex; justify-content:space-between; font-size:.73rem; margin-bottom:4px; }
+        .lead-row-top span:first-child { color:var(--t2); }
+        .lbar-bg { background:rgba(255,255,255,.05); border-radius:4px; height:4px; }
+        .lbar { height:100%; border-radius:4px; }
+
+        /* Pipeline */
+        .pipeline {
+            display:flex; align-items:center; gap:10px;
+            overflow-x:auto; padding:20px 0;
+            scrollbar-width:thin; scrollbar-color:rgba(139,92,246,.3) transparent;
+        }
+        .p-stage {
+            flex-shrink:0; min-width:130px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.07);
+            border-radius:12px; padding:14px 16px; text-align:center;
+        }
+        .p-stage-lbl { font-size:.72rem; font-weight:600; color:var(--t3); margin-bottom:7px; text-transform:uppercase; letter-spacing:.04em; }
+        .p-stage-n { font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:700; }
+        .p-arrow { color:var(--t3); font-size:1.1rem; flex-shrink:0; }
+
+        /* ──────────── INTEGRATIONS ──────────── */
+        .int-grid {
+            display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+            margin-top:44px;
+        }
+        .int-chip {
+            display:flex; align-items:center; gap:8px;
+            padding:9px 18px; border-radius:999px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.08);
+            font-size:.84rem; color:var(--t2);
+            transition:all .2s; cursor:default;
+        }
+        .int-chip:hover {
+            border-color:rgba(139,92,246,.38); color:var(--t1);
+            background:rgba(139,92,246,.07);
+        }
+
+        /* ──────────── PRICING ──────────── */
+        .pgrid {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+        }
+        .pcard {
+            background:var(--card-bg);
+            border:1px solid var(--card-border);
+            border-radius:var(--r2); padding:34px 26px;
+            text-align:center; position:relative;
+            transition:all .3s;
+        }
+        .pcard.hot {
+            border-color:rgba(139,92,246,.45);
+            background:rgba(139,92,246,.06);
+            box-shadow:0 0 70px rgba(139,92,246,.14);
+        }
+        .hot-badge {
+            position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+            background:var(--grad); color:#fff;
+            font-size:.72rem; font-weight:700;
+            padding:4px 16px; border-radius:999px; white-space:nowrap;
+        }
+        .plan-name {
+            font-size:.78rem; font-weight:700; color:var(--t3);
+            text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px;
+        }
+        .plan-price {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:3rem; font-weight:800; margin-bottom:3px;
+        }
+        .plan-period { font-size:.82rem; color:var(--t3); margin-bottom:26px; }
+        .plan-feats { list-style:none; text-align:left; margin-bottom:26px; display:flex; flex-direction:column; gap:10px; }
+        .plan-feats li { display:flex; align-items:center; gap:9px; font-size:.84rem; color:var(--t2); }
+        .pchk {
+            width:19px; height:19px; border-radius:50%;
+            background:rgba(139,92,246,.2); color:#c4b5fd;
+            display:flex; align-items:center; justify-content:center;
+            font-size:.66rem; flex-shrink:0;
+        }
+
+        /* ──────────── CTA ──────────── */
+        .cta-wrap {
+            text-align:center; padding:100px 48px;
+            position:relative;
+        }
+        .cta-glow {
+            position:absolute; top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            width:700px; height:350px;
+            background:radial-gradient(ellipse,rgba(139,92,246,.13),transparent 70%);
+            pointer-events:none;
+        }
+        .cta-wrap h2 {
+            font-family:'Space Grotesk',sans-serif;
+            font-size:clamp(2.2rem,5vw,3.6rem);
+            font-weight:800; margin-bottom:18px;
+            letter-spacing:-.025em; position:relative;
+        }
+        .cta-wrap p { font-size:1.1rem; color:var(--t2); margin-bottom:38px; position:relative; }
+        .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+        /* ──────────── FOOTER ──────────── */
+        footer {
+            border-top:1px solid rgba(255,255,255,.055);
+            padding:32px 48px;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+        }
+        footer p { color:var(--t3); font-size:.82rem; }
+
+        /* ──────────── AI SECTION ──────────── */
+        .ai-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+        .flow-visual {
+            background:rgba(12,12,22,.9);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:20px; padding:28px;
+        }
+        .flow-step {
+            display:flex; align-items:flex-start; gap:16px; margin-bottom:18px;
+        }
+        .flow-step:last-child { margin-bottom:0; }
+        .flow-num {
+            width:32px; height:32px; border-radius:10px; flex-shrink:0;
+            background:var(--grad); color:#fff;
+            display:flex; align-items:center; justify-content:center;
+            font-size:.8rem; font-weight:700;
+        }
+        .flow-txt h4 { font-size:.9rem; font-weight:600; margin-bottom:4px; }
+        .flow-txt p  { font-size:.8rem; color:var(--t2); line-height:1.6; }
+        .flow-connector {
+            width:2px; height:18px; margin-left:15px; margin-bottom:0;
+            background:linear-gradient(to bottom,rgba(139,92,246,.5),rgba(6,182,212,.3));
+        }
+
+        /* ──────────── RESPONSIVE ──────────── */
+        @media(max-width:900px) {
+            nav ul { display:none; }
+            .fgrid { grid-template-columns:1fr; }
+            .mock-kpis { grid-template-columns:repeat(2,1fr); }
+            .mock-bottom { grid-template-columns:1fr; }
+            .pgrid { grid-template-columns:1fr; }
+            .ai-grid { grid-template-columns:1fr; }
+        }
+        @media(max-width:600px) {
+            .sec { padding:72px 20px; }
+            nav { padding:14px 20px; }
+            footer { padding:28px 20px; flex-direction:column; text-align:center; }
+            .hero { padding:110px 20px 70px; }
+            .hero-stats { gap:28px; }
+            .mock-kpis { grid-template-columns:repeat(2,1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav>
+    <div class="logo">Nex<span>CRM</span></div>
+    <ul>
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#ia">Inteligencia IA</a></li>
+        <li><a href="#integraciones">Integraciones</a></li>
+        <li><a href="#precios">Precios</a></li>
+    </ul>
+    <div class="nav-btns">
+        <a href="#" class="btn btn-ghost btn-sm">Iniciar sesión</a>
+        <a href="#" class="btn btn-primary btn-sm">Empezar gratis →</a>
+    </div>
+</nav>
+
+<main>
+
+<!-- ════════ HERO ════════ -->
+<div class="hero">
+    <div class="badge"><div class="badge-dot"></div>Plataforma CRM 2026 — Potenciada por IA</div>
+
+    <h1>
+        Tu negocio completo,<br>
+        <span class="grad-text">sin límites, en un solo lugar</span>
+    </h1>
+
+    <p>NexCRM unifica clientes, e-commerce digital, redes sociales y automatizaciones con IA en una plataforma poderosa y sin fricción.</p>
+
+    <div class="hero-actions">
+        <a href="#" class="btn btn-primary btn-lg">Crear cuenta gratis — 14 días</a>
+        <a href="#dashboard" class="btn btn-outline btn-lg">Ver demo en vivo</a>
+    </div>
+
+    <div class="avatars">
+        <div class="av" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)">JR</div>
+        <div class="av" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">MA</div>
+        <div class="av" style="background:linear-gradient(135deg,#06b6d4,#22c55e)">LP</div>
+        <div class="av" style="background:linear-gradient(135deg,#f97316,#ec4899)">CG</div>
+        <div class="av" style="background:linear-gradient(135deg,#eab308,#f97316)">+K</div>
+    </div>
+    <p style="font-size:.82rem;color:var(--t3);margin-bottom:48px;margin-top:-10px">+12,000 empresas activas en 2026</p>
+
+    <div class="hero-stats">
+        <div style="text-align:center">
+            <div class="stat-num">+12K</div>
+            <div class="stat-lbl">Empresas activas</div>
+        </div>
+        <div style="text-align:center">
+            <div class="stat-num">98%</div>
+            <div class="stat-lbl">Satisfacción</div>
+        </div>
+        <div style="text-align:center">
+            <div class="stat-num">3.4×</div>
+            <div class="stat-lbl">ROI promedio</div>
+        </div>
+        <div style="text-align:center">
+            <div class="stat-num">+80</div>
+            <div class="stat-lbl">Integraciones</div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════ MODULES ════════ -->
+<section class="sec" id="modulos">
+    <div class="sec-head">
+        <span class="tag tag-p">Módulos principales</span>
+        <h2>Todo lo que necesitas para <span class="grad-text">crecer</span></h2>
+        <p>Seis módulos integrados que se comunican entre sí para automatizar y escalar tu operación desde el día uno.</p>
+    </div>
+
+    <div class="fgrid">
+
+        <!-- CRM -->
+        <div class="card">
+            <div class="card-icon ci-p">👥</div>
+            <span class="tag tag-p">CRM</span>
+            <h3>Gestión de Clientes</h3>
+            <p>Vista 360° de cada cliente: historial completo, compras, interacciones y oportunidades en un perfil unificado e inteligente.</p>
+            <ul class="flist">
+                <li>Perfiles enriquecidos automáticamente con datos externos</li>
+                <li>Segmentación dinámica con etiquetas y filtros avanzados</li>
+                <li>Historial unificado de todas las comunicaciones</li>
+                <li>Scoring predictivo de clientes con IA</li>
+                <li>Pipeline de ventas visual tipo Kanban</li>
+                <li>Recordatorios y seguimientos automáticos</li>
+            </ul>
+        </div>
+
+        <!-- E-Commerce -->
+        <div class="card">
+            <div class="card-icon ci-c">🛒</div>
+            <span class="tag tag-c">E-Commerce</span>
+            <h3>Tienda de Productos Digitales</h3>
+            <p>Vende cursos, templates, software, membresías y contenido digital con entrega automática y cobros en múltiples monedas.</p>
+            <ul class="flist">
+                <li>Catálogo ilimitado de productos digitales</li>
+                <li>Pagos con Stripe, PayPal y criptomonedas</li>
+                <li>Entrega automática de archivos, accesos y licencias</li>
+                <li>Upsells, downsells y bundles inteligentes</li>
+                <li>Checkout optimizado con 1-click y cart recovery</li>
+                <li>Gestión de suscripciones y planes recurrentes</li>
+            </ul>
+        </div>
+
+        <!-- Social Media & Leads -->
+        <div class="card">
+            <div class="card-icon ci-pk">📱</div>
+            <span class="tag tag-pk">Social Media</span>
+            <h3>Captación de Leads desde Redes</h3>
+            <p>Conecta Instagram, TikTok, LinkedIn, Facebook y X para captar leads desde tus perfiles, historias, DMs y campañas de pago.</p>
+            <ul class="flist">
+                <li>Sincronización automática de DMs y comentarios</li>
+                <li>Formularios de captación nativos en cada red</li>
+                <li>Clasificación de leads por IA en tiempo real</li>
+                <li>Respuestas automáticas y personalizadas</li>
+                <li>Programación y publicación de contenido cross-platform</li>
+                <li>Analytics unificado de todas las redes en un solo panel</li>
+            </ul>
+        </div>
+
+        <!-- IA -->
+        <div class="card">
+            <div class="card-icon ci-g">🤖</div>
+            <span class="tag tag-g">Inteligencia Artificial</span>
+            <h3>IA &amp; Automatizaciones</h3>
+            <p>Flujos inteligentes 24/7: clasifica leads, responde consultas, genera propuestas y cierra ventas sin intervención manual.</p>
+            <ul class="flist">
+                <li>Agente IA conversacional entrenado en tu negocio</li>
+                <li>Constructor de automatizaciones visual (no-code)</li>
+                <li>Predicción de churn y detección de oportunidades</li>
+                <li>Generación automática de propuestas, contratos y emails</li>
+                <li>Lead scoring dinámico en tiempo real</li>
+                <li>Resúmenes inteligentes de reuniones y llamadas</li>
+            </ul>
+        </div>
+
+        <!-- Analytics -->
+        <div class="card">
+            <div class="card-icon ci-o">📊</div>
+            <span class="tag tag-o">Analytics</span>
+            <h3>Analytics &amp; Reportes</h3>
+            <p>Dashboards en tiempo real con todas las métricas de tu negocio: ventas, conversión, CAC, LTV y ROI de campañas.</p>
+            <ul class="flist">
+                <li>Dashboard ejecutivo 100% personalizable</li>
+                <li>Embudo de conversión completo con atribución multicanal</li>
+                <li>Forecasting y predicciones de ingresos con IA</li>
+                <li>Reportes automáticos vía email o Slack</li>
+                <li>Comparativas de períodos y benchmarks del sector</li>
+                <li>Exportación a Excel, CSV, PDF y Google Sheets</li>
+            </ul>
+        </div>
+
+        <!-- Email Marketing -->
+        <div class="card">
+            <div class="card-icon ci-y">✉️</div>
+            <span class="tag tag-y">Comunicaciones</span>
+            <h3>Email, SMS &amp; Omnicanal</h3>
+            <p>Campañas masivas, secuencias de nurturing y comunicaciones 1:1 desde una bandeja de entrada unificada y omnicanal.</p>
+            <ul class="flist">
+                <li>Editor de emails drag &amp; drop con plantillas premium</li>
+                <li>Secuencias de automatización ilimitadas</li>
+                <li>A/B testing con optimización automática por IA</li>
+                <li>SMS, WhatsApp Business y notificaciones push</li>
+                <li>Bandeja de entrada unificada (email + DMs + chat)</li>
+                <li>Entregabilidad de 99.2% inbox rate garantizado</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ DASHBOARD PREVIEW ════════ -->
+<section class="sec" id="dashboard">
+    <div class="sec-head">
+        <span class="tag tag-c">Dashboard</span>
+        <h2>Tu negocio en <span class="grad-text">tiempo real</span></h2>
+        <p>Una vista centralizada y en vivo de todo lo que importa para tomar decisiones rápidas y correctas.</p>
+    </div>
+
+    <div class="mock">
+        <div class="mock-topbar">
+            <div class="mdot" style="background:#ff5f57"></div>
+            <div class="mdot" style="background:#febc2e"></div>
+            <div class="mdot" style="background:#28c840"></div>
+            <span style="margin-left:10px;font-size:.78rem;color:var(--t3)">NexCRM — Dashboard Principal · Actualizado hace 3 seg</span>
+        </div>
+
+        <div class="mock-kpis">
+            <div class="kpi">
+                <div class="kpi-lbl">Clientes activos</div>
+                <div class="kpi-val" style="color:#c4b5fd">2,847</div>
+                <div class="kpi-sub">↑ +12% este mes</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-lbl">Ingresos mensuales</div>
+                <div class="kpi-val" style="color:#67e8f9">$48.2K</div>
+                <div class="kpi-sub">↑ +28% vs anterior</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-lbl">Leads capturados</div>
+                <div class="kpi-val" style="color:#f9a8d4">1,203</div>
+                <div class="kpi-sub">↑ +45% redes sociales</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-lbl">Tasa de conversión</div>
+                <div class="kpi-val" style="color:#86efac">18.4%</div>
+                <div class="kpi-sub">↑ +3.2 pts con IA</div>
+            </div>
+        </div>
+
+        <div class="mock-bottom">
+            <div>
+                <div style="font-size:.7rem;color:var(--t3);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Ingresos — últimas 8 semanas</div>
+                <div class="mock-chart">
+                    <div class="mbar" style="height:38%"></div>
+                    <div class="mbar" style="height:55%"></div>
+                    <div class="mbar" style="height:47%"></div>
+                    <div class="mbar" style="height:72%"></div>
+                    <div class="mbar" style="height:61%"></div>
+                    <div class="mbar" style="height:85%"></div>
+                    <div class="mbar" style="height:78%"></div>
+                    <div class="mbar" style="height:100%"></div>
+                </div>
+            </div>
+            <div class="mock-leads">
+                <div class="mock-leads-title">Fuentes de leads</div>
+                <div class="lead-row">
+                    <div class="lead-row-top"><span>Instagram</span><span style="color:#f9a8d4;font-weight:600">42%</span></div>
+                    <div class="lbar-bg"><div class="lbar" style="width:42%;background:linear-gradient(90deg,#ec4899,#8b5cf6)"></div></div>
+                </div>
+                <div class="lead-row">
+                    <div class="lead-row-top"><span>TikTok</span><span style="color:#67e8f9;font-weight:600">28%</span></div>
+                    <div class="lbar-bg"><div class="lbar" style="width:28%;background:linear-gradient(90deg,#06b6d4,#8b5cf6)"></div></div>
+                </div>
+                <div class="lead-row">
+                    <div class="lead-row-top"><span>LinkedIn</span><span style="color:#c4b5fd;font-weight:600">18%</span></div>
+                    <div class="lbar-bg"><div class="lbar" style="width:18%;background:linear-gradient(90deg,#8b5cf6,#06b6d4)"></div></div>
+                </div>
+                <div class="lead-row" style="margin-bottom:0">
+                    <div class="lead-row-top"><span>Facebook Ads</span><span style="color:#86efac;font-weight:600">12%</span></div>
+                    <div class="lbar-bg"><div class="lbar" style="width:12%;background:linear-gradient(90deg,#22c55e,#06b6d4)"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div style="margin-top:36px">
+        <div style="font-size:.73rem;color:var(--t3);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Pipeline de ventas activo</div>
+        <div class="pipeline">
+            <div class="p-stage">
+                <div class="p-stage-lbl">Nuevo Lead</div>
+                <div class="p-stage-n" style="color:#c4b5fd">124</div>
+            </div>
+            <div class="p-arrow">→</div>
+            <div class="p-stage">
+                <div class="p-stage-lbl">Contactado</div>
+                <div class="p-stage-n" style="color:#67e8f9">87</div>
+            </div>
+            <div class="p-arrow">→</div>
+            <div class="p-stage">
+                <div class="p-stage-lbl">Demo / Reunión</div>
+                <div class="p-stage-n" style="color:#f9a8d4">43</div>
+            </div>
+            <div class="p-arrow">→</div>
+            <div class="p-stage">
+                <div class="p-stage-lbl">Propuesta</div>
+                <div class="p-stage-n" style="color:#fdba74">28</div>
+            </div>
+            <div class="p-arrow">→</div>
+            <div class="p-stage">
+                <div class="p-stage-lbl">Negociación</div>
+                <div class="p-stage-n" style="color:#fde047">15</div>
+            </div>
+            <div class="p-arrow">→</div>
+            <div class="p-stage" style="border-color:rgba(34,197,94,.32);background:rgba(34,197,94,.05)">
+                <div class="p-stage-lbl">Cerrado ✓</div>
+                <div class="p-stage-n" style="color:#86efac">9</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ IA SECTION ════════ -->
+<section class="sec" id="ia">
+    <div class="sec-head">
+        <span class="tag tag-g">Inteligencia Artificial</span>
+        <h2>Tu asistente que nunca <span class="grad-text">duerme</span></h2>
+        <p>El agente IA de NexCRM trabaja 24/7 para calificar leads, responder clientes y cerrar ventas de forma autónoma.</p>
+    </div>
+
+    <div class="ai-grid">
+        <div class="flow-visual">
+            <div style="font-size:.73rem;color:var(--t3);margin-bottom:20px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Flujo automático de un lead</div>
+
+            <div class="flow-step">
+                <div class="flow-num">1</div>
+                <div class="flow-txt">
+                    <h4>Captación desde red social</h4>
+                    <p>El lead comenta, hace clic en un anuncio o envía un DM en Instagram, TikTok o LinkedIn.</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <div class="flow-num">2</div>
+                <div class="flow-txt">
+                    <h4>Clasificación automática por IA</h4>
+                    <p>NexCRM analiza el perfil, el mensaje y el historial para asignar un score de 1 a 100.</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <div class="flow-num">3</div>
+                <div class="flow-txt">
+                    <h4>Respuesta personalizada en segundos</h4>
+                    <p>El agente IA responde con el tono y la información adecuada según el score del lead.</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <div class="flow-num">4</div>
+                <div class="flow-txt">
+                    <h4>Propuesta y cierre automatizado</h4>
+                    <p>Si el lead tiene score alto, la IA envía una propuesta personalizada y guía al checkout.</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <div class="flow-num" style="background:linear-gradient(135deg,#22c55e,#06b6d4)">✓</div>
+                <div class="flow-txt">
+                    <h4>Cliente registrado en el CRM</h4>
+                    <p>El nuevo cliente queda registrado, etiquetado y en el pipeline correcto de forma automática.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+            <div class="card">
+                <div class="card-icon ci-g">⚡</div>
+                <h3>Automatizaciones No-Code</h3>
+                <p>Construye flujos de trabajo complejos arrastrando bloques. Sin una línea de código.</p>
+                <ul class="flist">
+                    <li>+150 triggers y acciones disponibles</li>
+                    <li>Condicionales, ramas y bucles visuales</li>
+                    <li>Ejecución en tiempo real o programada</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon ci-p">🔮</div>
+                <h3>Predicciones y Forecasting</h3>
+                <p>La IA analiza tus datos históricos para predecir ingresos, churn y nuevas oportunidades.</p>
+                <ul class="flist">
+                    <li>Forecast mensual y trimestral</li>
+                    <li>Alertas de clientes en riesgo de churn</li>
+                    <li>Sugerencias de upsell en el momento ideal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ INTEGRATIONS ════════ -->
+<section class="sec" id="integraciones">
+    <div class="sec-head">
+        <span class="tag tag-g">Integraciones</span>
+        <h2>Conecta las herramientas que <span class="grad-text">ya usas</span></h2>
+        <p>+80 integraciones nativas y API abierta para conectar cualquier herramienta de tu stack actual.</p>
+    </div>
+
+    <div class="int-grid">
+        <div class="int-chip">📸 Instagram</div>
+        <div class="int-chip">🎵 TikTok</div>
+        <div class="int-chip">💼 LinkedIn</div>
+        <div class="int-chip">📘 Facebook Ads</div>
+        <div class="int-chip">🐦 X / Twitter</div>
+        <div class="int-chip">▶️ YouTube</div>
+        <div class="int-chip">💳 Stripe</div>
+        <div class="int-chip">🅿️ PayPal</div>
+        <div class="int-chip">₿ Crypto Pay</div>
+        <div class="int-chip">📧 Gmail</div>
+        <div class="int-chip">🟢 WhatsApp Business</div>
+        <div class="int-chip">🔔 Slack</div>
+        <div class="int-chip">📹 Zoom</div>
+        <div class="int-chip">🗓️ Google Calendar</div>
+        <div class="int-chip">📊 Google Analytics</div>
+        <div class="int-chip">📋 Notion</div>
+        <div class="int-chip">⚡ Zapier</div>
+        <div class="int-chip">🔗 Webhooks &amp; REST API</div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ PRICING ════════ -->
+<section class="sec" id="precios">
+    <div class="sec-head">
+        <span class="tag tag-p">Precios</span>
+        <h2>Planes que <span class="grad-text">escalan contigo</span></h2>
+        <p>Sin contratos, sin sorpresas. Cambia o cancela cuando quieras. Prueba gratis 14 días.</p>
+    </div>
+
+    <div class="pgrid">
+
+        <div class="pcard">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">$29<span style="font-size:1rem;font-weight:400;color:var(--t3)">/mes</span></div>
+            <div class="plan-period">hasta 500 contactos</div>
+            <ul class="plan-feats">
+                <li><span class="pchk">✓</span> CRM básico (500 contactos)</li>
+                <li><span class="pchk">✓</span> Tienda digital (5 productos)</li>
+                <li><span class="pchk">✓</span> 2 redes sociales conectadas</li>
+                <li><span class="pchk">✓</span> Email marketing (2K envíos/mes)</li>
+                <li><span class="pchk">✓</span> Analytics básico</li>
+                <li><span class="pchk">✓</span> Soporte por email</li>
+            </ul>
+            <a href="#" class="btn btn-ghost" style="display:block;text-align:center;padding:12px 0;border-radius:10px">Empezar gratis</a>
+        </div>
+
+        <div class="pcard hot">
+            <div class="hot-badge">⚡ Más popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-price"><span class="grad-text">$79</span><span style="font-size:1rem;font-weight:400;color:var(--t3)">/mes</span></div>
+            <div class="plan-period">hasta 10,000 contactos</div>
+            <ul class="plan-feats">
+                <li><span class="pchk">✓</span> CRM completo (10K contactos)</li>
+                <li><span class="pchk">✓</span> Tienda digital ilimitada</li>
+                <li><span class="pchk">✓</span> Todas las redes sociales</li>
+                <li><span class="pchk">✓</span> IA &amp; automatizaciones ilimitadas</li>
+                <li><span class="pchk">✓</span> Email + SMS + WhatsApp</li>
+                <li><span class="pchk">✓</span> Analytics avanzado + Forecasting</li>
+                <li><span class="pchk">✓</span> Soporte prioritario 24/7</li>
+            </ul>
+            <a href="#" class="btn btn-primary" style="display:block;text-align:center;padding:12px 0;border-radius:10px">Comenzar ahora →</a>
+        </div>
+
+        <div class="pcard">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">Custom</div>
+            <div class="plan-period">contactos ilimitados</div>
+            <ul class="plan-feats">
+                <li><span class="pchk">✓</span> Todo lo del plan Pro</li>
+                <li><span class="pchk">✓</span> Usuarios y workspaces ilimitados</li>
+                <li><span class="pchk">✓</span> IA personalizada (fine-tuning propio)</li>
+                <li><span class="pchk">✓</span> SLA 99.99% de uptime garantizado</li>
+                <li><span class="pchk">✓</span> Onboarding y migración dedicados</li>
+                <li><span class="pchk">✓</span> Manager de cuenta exclusivo</li>
+                <li><span class="pchk">✓</span> Infraestructura en tu nube (white-label)</li>
+            </ul>
+            <a href="#" class="btn btn-ghost" style="display:block;text-align:center;padding:12px 0;border-radius:10px">Contactar ventas</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ════════ CTA FINAL ════════ -->
+<div class="cta-wrap">
+    <div class="cta-glow"></div>
+    <h2>Empieza a crecer con<br><span class="grad-text">NexCRM hoy mismo</span></h2>
+    <p>14 días gratis · Sin tarjeta de crédito · Configuración en 5 minutos</p>
+    <div class="cta-btns">
+        <a href="#" class="btn btn-primary btn-lg">Crear cuenta gratuita →</a>
+        <a href="#" class="btn btn-ghost btn-lg">Ver demo en vivo</a>
+    </div>
+</div>
+
+</main>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+    <div class="logo">Nex<span>CRM</span></div>
+    <p>© 2026 NexCRM · Todos los derechos reservados</p>
+    <p>Hecho para creadores y empresas digitales del futuro</p>
+</footer>
+
+</body>
+</html>
